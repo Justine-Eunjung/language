@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hey Tablo Ep. 49 - 핵심 영어 표현 34선</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #162032;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.16);
+      --accent-text: #a5b4fc;
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.16);
+      --amber: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: #6366f1;
+      background: #263349;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e293b 0%, #172033 100%);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .pill {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 0.35rem;
+    }
+
+    .hero h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      line-height: 1.35;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .progress-bar-wrap {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 200px;
+      height: 8px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--green);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .progress-label {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .filter-btn {
+      padding: 0.42rem 0.78rem;
+      border-radius: 0.45rem;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .search-input {
+      padding: 0.5rem 0.85rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      min-width: 230px;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .expr-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .expr-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      padding: 1.35rem 1.45rem;
+      transition: border-color 0.15s ease, opacity 0.2s ease;
+    }
+
+    .expr-card.learned {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.05) 0%, var(--surface) 100%);
+    }
+
+    .expr-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .expr-title-area {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .expr-tags {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .num-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 0.15rem 0.5rem;
+      border-radius: 0.3rem;
+    }
+
+    .cat-tag {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.6);
+      padding: 0.15rem 0.5rem;
+      border-radius: 0.3rem;
+      border: 1px solid var(--border);
+    }
+
+    .ts-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      color: #cbd5e1;
+      text-decoration: none;
+      background: rgba(99, 102, 241, 0.12);
+      padding: 0.15rem 0.45rem;
+      border-radius: 0.3rem;
+    }
+
+    .ts-tag:hover {
+      background: rgba(99, 102, 241, 0.28);
+    }
+
+    .expr-phrase {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #fff;
+      margin-top: 0.25rem;
+    }
+
+    .expr-meaning {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #93c5fd;
+    }
+
+    .check-btn {
+      padding: 0.4rem 0.75rem;
+      border-radius: 0.45rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .expr-card.learned .check-btn {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: #6ee7b7;
+    }
+
+    .nuance {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .example-box {
+      background: var(--surface-alt);
+      border-left: 3px solid var(--accent);
+      padding: 0.8rem 1rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .ex-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-text);
+    }
+
+    .ex-en {
+      font-size: 0.94rem;
+      color: #f1f5f9;
+      font-weight: 500;
+    }
+
+    .ex-ko {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    mark {
+      background: rgba(245, 158, 11, 0.25);
+      color: #fde68a;
+      padding: 0.05rem 0.25rem;
+      border-radius: 0.25rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a class="btn" href="epikhigh.html">← 허브 목록으로 돌아가기</a>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <button class="btn" onclick="toggleHideMeaning()">뜻 가리기 토글</button>
+        <a class="btn" href="https://youtu.be/zL4qET4i4QI" target="_blank" rel="noopener">▶ 유튜브 원본 보기</a>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="hero-meta">
+        <span class="pill">Hey Tablo Ep. 49</span>
+        <span>📅 2026-12-01</span>
+        <span>⏱ 34:52</span>
+      </div>
+      <h1>Are PAST LIVES Real? ft. Reddit</h1>
+      <p>전생, 환생, 데자뷔, 그리고 Reddit의 기묘한 경험담을 두고 타블로가 특유의 냉소적 유머와 재치로 풀어낸 에피소드에서 뽑은 실전 영어 표현 34선입니다.</p>
+      <div class="progress-bar-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-label" id="progressLabel">학습 완료: 0 / 34 (0%)</div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="filters">
+        <button class="filter-btn active" onclick="setCat('all', this)">전체 (34)</button>
+        <button class="filter-btn" onclick="setCat('emotion', this)">감정·직감</button>
+        <button class="filter-btn" onclick="setCat('opinion', this)">의견·회의감</button>
+        <button class="filter-btn" onclick="setCat('story', this)">스토리텔링</button>
+        <button class="filter-btn" onclick="setCat('slang', this)">원어민 구어·유머</button>
+      </div>
+      <input type="text" class="search-input" id="searchBox" placeholder="표현, 뜻, 예문 검색..." oninput="renderList()" />
+    </div>
+
+    <div class="expr-list" id="exprList"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "hey_tablo_ep_49_learned";
+    let learnedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+    let activeCat = "all";
+    let hideMeaning = false;
+
+    const EXPRESSIONS = [
+      {
+        id: 1,
+        cat: "story",
+        time: "00:08",
+        sec: 8,
+        phrase: "go down a rabbit hole",
+        meaning: "(특정 주제에 빠져) 끝없이 파고들다, 자료를 뒤지다",
+        nuance: "유튜브나 인터넷에서 링크를 타고 들어가다 밤을 새울 때 원어민이 가장 즐겨 쓰는 표현입니다.",
+        podEn: "I was doing some googling on New York, went down a rabbit hole about the Dykeman family in Manhattan.",
+        podKo: "뉴욕에 대해 구글링을 좀 하다가 맨해튼의 다이크먼 가문에 대해 끝없이 파고들게 됐어요."
+      },
+      {
+        id: 2,
+        cat: "story",
+        time: "00:11",
+        sec: 11,
+        phrase: "come across",
+        meaning: "우연히 발견하다, 마주치다",
+        nuance: "의도하지 않았는데 책이나 인터넷, 길에서 무언가를 발견했을 때 자연스럽게 씁니다.",
+        podEn: "I came across some random photos from the 1920s in Dykeman, New York.",
+        podKo: "뉴욕 다이크먼의 1920년대 사진 몇 장을 우연히 보게 됐어요."
+      },
+      {
+        id: 3,
+        cat: "emotion",
+        time: "00:16",
+        sec: 16,
+        phrase: "wash over (someone)",
+        meaning: "(감정·기억·느낌이) 밀려오다, 엄습하다",
+        nuance: "파도가 덮치듯 감정이 한꺼번에 마음을 감싸는 문학적이고 생생한 표현입니다.",
+        podEn: "Their history strangely felt like it was washing over me.",
+        podKo: "그들의 역사가 이상하게도 제게 밀려오는 것처럼 느껴졌어요."
+      },
+      {
+        id: 4,
+        cat: "emotion",
+        time: "00:26",
+        sec: 26,
+        phrase: "burst into tears",
+        meaning: "갑자기 울음을 터뜨리다",
+        nuance: "참을 새도 없이 눈물이 왈칵 쏟아질 때 씁니다. 반대는 burst out laughing입니다.",
+        podEn: "I had a stabbing pain in my heart, an ache or a pulling sensation, and then immediately burst into tears.",
+        podKo: "심장이 찌르는 듯 아프고 무언가 잡아당기는 느낌이 들더니, 곧바로 울음을 터뜨렸어요."
+      },
+      {
+        id: 5,
+        cat: "story",
+        time: "00:56",
+        sec: 56,
+        phrase: "retain memories",
+        meaning: "기억을 간직하다, 보유하다",
+        nuance: "keep보다 조금 더 격식 있고 '사라지지 않고 남아 있다'는 뉘앙스가 강합니다.",
+        podEn: "After she was born, I guess she retained some of the memories from when she was in her mom's womb.",
+        podKo: "하루가 태어난 뒤에 엄마 뱃속에 있었을 때의 기억 일부를 간직하고 있었던 것 같아요."
+      },
+      {
+        id: 6,
+        cat: "emotion",
+        time: "01:47",
+        sec: 107,
+        phrase: "be really into ~ / be obsessed with ~",
+        meaning: "~에 푹 빠져 있다 / ~에 집착할 정도로 열광하다",
+        nuance: "be into는 가벼운 관심·취미, be obsessed with는 말 그대로 덕질 수준으로 꽂혔을 때 씁니다.",
+        podEn: "You know how Haru was really into dolphins, like Haru was really obsessed with dolphins.",
+        podKo: "하루가 돌고래에 엄청 푹 빠져 있었던 거 알잖아요, 거의 돌고래에 집착할 정도였죠."
+      },
+      {
+        id: 7,
+        cat: "slang",
+        time: "02:30",
+        sec: 150,
+        phrase: "get another shot at ~",
+        meaning: "~할 기회를 한 번 더 얻다",
+        nuance: "chance 대신 shot을 쓰면 훨씬 구어적이고 에너지가 살아납니다.",
+        podEn: "There's also like hope that you get another shot at this at some other point in time.",
+        podKo: "다른 시점에 이 삶을 한 번 더 살아볼 기회를 얻는다는 희망 같은 것도 있잖아요."
+      },
+      {
+        id: 8,
+        cat: "emotion",
+        time: "03:48",
+        sec: 228,
+        phrase: "go through a difficult time",
+        meaning: "힘든 시기를 겪다",
+        nuance: "누군가 슬럼프나 개인적인 시련을 지나고 있을 때 가장 자연스럽게 위로하며 쓰는 표현입니다.",
+        podEn: "He's going through a difficult time right now. He's aware of how I feel, but he only wants a friendship.",
+        podKo: "그 사람은 지금 힘든 시기를 겪고 있어요. 제 마음을 알지만 친구 관계만 원해요."
+      },
+      {
+        id: 9,
+        cat: "emotion",
+        time: "03:53",
+        sec: 233,
+        phrase: "pull away / open up to ~",
+        meaning: "거리를 두다, 물러나다 / ~에게 마음을 열다",
+        nuance: "인간관계에서 상대가 멀어지려 할 때 pull away, 속마음을 털어놓을 때 open up을 씁니다.",
+        podEn: "Even so, he doesn't pull away. In fact, he opens up to me more than to anyone else.",
+        podKo: "그렇더라도 그는 거리를 두지 않아요. 오히려 다른 누구보다 제게 마음을 더 열죠."
+      },
+      {
+        id: 10,
+        cat: "emotion",
+        time: "03:58",
+        sec: 238,
+        phrase: "a passing crush",
+        meaning: "잠시 스쳐 지나가는 짝사랑, 풋사랑",
+        nuance: "금방 식을 가벼운 호감을 뜻합니다. 반대로 진지한 감정은 deep feelings 등으로 대비시킵니다.",
+        podEn: "He believes it was just a passing crush, but he has no idea of the magnitude of what I'm feeling.",
+        podKo: "그는 그냥 잠깐 스치는 호감이라고 생각하지만, 제가 느끼는 감정의 크기를 전혀 몰라요."
+      },
+      {
+        id: 11,
+        cat: "emotion",
+        time: "04:24",
+        sec: 264,
+        phrase: "complement each other",
+        meaning: "서로를 보완하다, 찰떡궁합이다",
+        nuance: "칭찬하다(compliment)와 철자가 다르며, 서로 부족한 부분을 채워주며 잘 어울린다는 뜻입니다.",
+        podEn: "My relationship with him is very good. I feel like we complement each other perfectly.",
+        podKo: "그와의 관계는 아주 좋아요. 우리가 서로를 완벽하게 보완해 주는 느낌이 들어요."
+      },
+      {
+        id: 12,
+        cat: "opinion",
+        time: "04:57",
+        sec: 297,
+        phrase: "have a high bar for ~",
+        meaning: "~에 대한 기준이 높다, 까다롭다",
+        nuance: "높이뛰기 바(bar)에서 온 표현으로, 쉽게 납득하거나 만족하지 않는다는 뜻입니다.",
+        podEn: "I'm going to be very skeptical here today, okay? I have a high bar for this. If you don't convince me, I won't believe you.",
+        podKo: "오늘 저는 아주 회의적인 태도로 볼 거예요. 기준이 높거든요. 저를 납득시키지 못하면 안 믿을 겁니다."
+      },
+      {
+        id: 13,
+        cat: "opinion",
+        time: "05:40",
+        sec: 340,
+        phrase: "go out on a limb",
+        meaning: "무리수를 두다, 반대나 비판을 무릅쓰고 단언하다",
+        nuance: "나무의 얇은 가지 끝으로 걸어 나가는 모습에서 유래한 표현으로, 과감한 주장을 펼칠 때 씁니다.",
+        podEn: "I'm going to go out on a limb here and throw it out there—hot take: every K-drama ever is actually just a past life story.",
+        podKo: "여기서 좀 과감하게 한마디 던져볼게요. 파격적인 주장이긴 한데, 역대 모든 K-드라마는 사실 다 전생 이야기예요."
+      },
+      {
+        id: 14,
+        cat: "slang",
+        time: "05:45",
+        sec: 345,
+        phrase: "hot take",
+        meaning: "논란의 여지가 있는 파격적인 의견, 즉흥적 촌평",
+        nuance: "SNS나 팟캐스트에서 남들과 다른 도발적인 의견을 내놓기 직전에 자주 붙이는 말입니다.",
+        podEn: "Hot take: every K-drama ever is actually just a past life story.",
+        podKo: "파격 주장 하나 하자면: 모든 한국 드라마는 사실 다 전생 스토리입니다."
+      },
+      {
+        id: 15,
+        cat: "emotion",
+        time: "07:13",
+        sec: 433,
+        phrase: "in the back of my head",
+        meaning: "마음 한구석에, 머릿속 어딘가에",
+        nuance: "전면에 드러나진 않지만 계속 신경 쓰이거나 깔려 있는 생각·직감을 말할 때 씁니다.",
+        podEn: "I legitimately couldn't tell if they were dead, but I had this thought in the back of my head that they were.",
+        podKo: "그들이 죽었는지 정말 구분할 수 없었지만, 머릿속 한구석에는 죽었을 거라는 생각이 들었어요."
+      },
+      {
+        id: 16,
+        cat: "slang",
+        time: "07:26",
+        sec: 446,
+        phrase: "pompous and self-important",
+        meaning: "거만하고 잘난 체하는",
+        nuance: "권위적이고 자기중심적인 사람을 묘사할 때 쓰는 생생한 형용사 조합입니다.",
+        podEn: "I instantly knew things about my personality. I was someone awful, someone selfish. I was pompous and self-important.",
+        podKo: "제 성격에 대해 즉각 알게 됐어요. 끔찍하고 이기적인 사람이었고, 거만하고 잘난 체하는 인물이었죠."
+      },
+      {
+        id: 17,
+        cat: "opinion",
+        time: "09:39",
+        sec: 579,
+        phrase: "jump to conclusions",
+        meaning: "성급하게 결론을 내리다",
+        nuance: "충분한 증거 없이 앞서서 판단하는 것을 경계할 때 쓰는 필수 관용구입니다.",
+        podEn: "My co-authors and I do our best to be agnostic and faithful to data and what we observe without jumping to conclusions.",
+        podKo: "공동 연구자들과 저는 성급히 결론 내리지 않고 데이터와 관찰 결과에 충실하며 중립을 지키려 최선을 다합니다."
+      },
+      {
+        id: 18,
+        cat: "slang",
+        time: "09:45",
+        sec: 585,
+        phrase: "legit (legitimate)",
+        meaning: "진짜의, 신빙성 있는, 정말로",
+        nuance: "구어체에서 '사기가 아니라 진짜배기다', '정말이다'라는 뜻으로 아주 빈번히 쓰입니다.",
+        podEn: "Okay, so maybe this is sort of legit.",
+        podKo: "오케이, 그럼 이건 어느 정도 진짜일 수도 있겠네요."
+      },
+      {
+        id: 19,
+        cat: "story",
+        time: "09:54",
+        sec: 594,
+        phrase: "obscure but verifiable facts",
+        meaning: "잘 알려지지 않았지만 검증 가능한 사실들",
+        nuance: "obscure는 '무명의, 일반인이 알기 어려운'이라는 뜻으로 미스터리나 학술 토크에서 유용합니다.",
+        podEn: "He provided 55 obscure but verifiable facts about a Hollywood agent at the time.",
+        podKo: "그 아이는 당시 할리우드 에이전트에 관한, 일반인은 알기 어렵지만 검증 가능한 사실 55가지를 댔어요."
+      },
+      {
+        id: 20,
+        cat: "opinion",
+        time: "12:22",
+        sec: 742,
+        phrase: "freak out",
+        meaning: "기겁하다, 패닉에 빠지다, 엄청 놀라다",
+        nuance: "긍정·부정 모두 쓰이지만, 여기서는 부모들이 아이의 말에 기겁한다는 뜻으로 쓰였습니다.",
+        podEn: "A lot of the parents are in fact not happy when they hear what they hear. Some people freak out.",
+        podKo: "사실 많은 부모들이 아이에게 그런 말을 들으면 기뻐하지 않아요. 어떤 사람들은 기겁하죠."
+      },
+      {
+        id: 21,
+        cat: "emotion",
+        time: "14:08",
+        sec: 848,
+        phrase: "a punch in the gut",
+        meaning: "명치를 세게 맞은 듯한 충격, 속이 울렁거리는 강렬한 느낌",
+        nuance: "예상치 못한 감정적 충격이나 강렬한 직감을 신체 감각에 빗대어 표현할 때 씁니다.",
+        podEn: "The moment we first met face to face, I felt like I got a punch in the gut. It was weird.",
+        podKo: "처음 얼굴을 마주한 순간, 명치를 세게 맞은 것 같은 기분이 들었어요. 이상했죠."
+      },
+      {
+        id: 22,
+        cat: "story",
+        time: "15:24",
+        sec: 924,
+        phrase: "be a bit shady",
+        meaning: "좀 구린 데가 있다, 수상쩍다",
+        nuance: "사람의 행실이나 거래가 떳떳하지 못하고 의심스러울 때 쓰는 일상 구어입니다.",
+        podEn: "I was not a nice man, I think—a bit shady.",
+        podKo: "저는 좋은 사람이 아니었던 것 같아요. 좀 구린 구석이 있었죠."
+      },
+      {
+        id: 23,
+        cat: "story",
+        time: "15:29",
+        sec: 929,
+        phrase: "rocky from the start",
+        meaning: "시작부터 삐걱거리다, 순탄치 않다",
+        nuance: "바위투성이 길처럼 순탄치 않고 갈등이 잦은 관계나 프로젝트를 묘사할 때 씁니다.",
+        podEn: "This relationship in this current life was rocky from the start, although we shared many beautiful moments.",
+        podKo: "현생에서의 이 관계는 아름다운 순간도 많았지만 시작부터 순탄치 않았어요."
+      },
+      {
+        id: 24,
+        cat: "story",
+        time: "16:26",
+        sec: 986,
+        phrase: "weird someone out",
+        meaning: "~를 섬뜩하게 하다, 기분 묘하게 만들다",
+        nuance: "명사 weird를 동사로 활용해 '오싹하거나 기묘한 기분이 들게 하다'라는 뜻으로 씁니다.",
+        podEn: "This weirded me out because I was a child, and I could tell it was weird, to say the least.",
+        podKo: "꿈속에서 제가 어린아이였기 때문에 섬뜩했어요. 최소한 기묘하다는 건 알 수 있었죠."
+      },
+      {
+        id: 25,
+        cat: "opinion",
+        time: "16:31",
+        sec: 991,
+        phrase: "to say the least",
+        meaning: "아무리 좋게 말해도, 최소한으로 말해서",
+        nuance: "실제 상황은 훨씬 더 심각하거나 기묘하다는 뉘앙스를 덧붙일 때 문장 끝에 붙입니다.",
+        podEn: "I could tell it was weird, to say the least.",
+        podKo: "최소한 이상하다는 것만큼은 분명히 알 수 있었어요."
+      },
+      {
+        id: 26,
+        cat: "emotion",
+        time: "19:47",
+        sec: 1187,
+        phrase: "have a knack for ~",
+        meaning: "~에 타고난 재주(요령)가 있다",
+        nuance: "거창한 천재성보다는 손재주나 특정 분야에 유독 감각이 있을 때 즐겨 씁니다.",
+        podEn: "I've always had a knack for all things crafty, and she was the eldest girl who would sew all of her siblings' clothes.",
+        podKo: "저는 늘 손으로 만드는 모든 것에 재주가 있었고, 증조할머니는 동생들 옷을 다 꿰매 입히던 맏딸이었어요."
+      },
+      {
+        id: 27,
+        cat: "slang",
+        time: "20:41",
+        sec: 1241,
+        phrase: "fuck around and find out",
+        meaning: "까불다가 큰코다치다, 쓸데없이 건드렸다가 톡톡히 대가를 치르다",
+        nuance: "인터넷 밈과 일상 구어에서 매우 자주 쓰이는 직설적인 표현입니다(순화할 땐 mess around 사용).",
+        podEn: "They know what humans will do to them because their ancestors fucked around and found out.",
+        podKo: "조상들이 덤볐다가 큰코다친 적이 있어서 인간이 자기들에게 무슨 짓을 할지 아는 거죠."
+      },
+      {
+        id: 28,
+        cat: "slang",
+        time: "21:13",
+        sec: 1273,
+        phrase: "butcher (a memory / story / name)",
+        meaning: "(기억·이야기·이름 등을) 엉망으로 망쳐놓다, 엉터리로 말하다",
+        nuance: "원래 '도축하다'라는 뜻이지만, 회화에서는 남의 이름 발음이나 이야기 내용을 엉망으로 전달할 때 씁니다.",
+        podEn: "I might be butchering this memory, but butterflies who are supposed to be drawn to this sugar...",
+        podKo: "제가 이 기억을 엉망으로 뭉개고 있을 수도 있는데, 원래 이 설탕에 끌려야 하는 나비들이..."
+      },
+      {
+        id: 29,
+        cat: "opinion",
+        time: "24:40",
+        sec: 1480,
+        phrase: "a thought experiment",
+        meaning: "사고 실험 (머릿속으로 해보는 가설적 시뮬레이션)",
+        nuance: "실제로 실행할 수 없지만 철학적·논리적 결과를 따져보기 위해 가정해 보는 상황을 뜻합니다.",
+        podEn: "I believe even if that simulation thing is philosophically possible and also just an interesting thought experiment...",
+        podKo: "그 시뮬레이션 가설이 철학적으로 가능하고 흥미로운 사고 실험이라 하더라도..."
+      },
+      {
+        id: 30,
+        cat: "slang",
+        time: "25:57",
+        sec: 1557,
+        phrase: "You would be fun at parties.",
+        meaning: "(비꼬는 투로) 너 파티에 가면 분위기 참 잘 띄우겠다 (분위기 초 치네)",
+        nuance: "누군가 지나치게 진지하거나 우울한 소리를 해서 찬물을 끼얹을 때 쓰는 대표적인 반어법 유머입니다.",
+        podEn: "Wow, you would be fun at parties, Rosemary. Remind me to invite you to every social gathering I have to go to.",
+        podKo: "와, 로즈마리 너 파티 가면 분위기 진짜 잘 띄우겠다. 내가 가야 하는 모임마다 너 초대하라고 꼭 상기시켜 줘."
+      },
+      {
+        id: 31,
+        cat: "opinion",
+        time: "28:26",
+        sec: 1706,
+        phrase: "get entrenched in ~",
+        meaning: "~에 깊숙이 파묻히다, 단단히 뿌리박히다",
+        nuance: "습관, 사고방식, 현재의 일상 등에 깊게 얽매여 벗어나기 어려운 상태를 나타냅니다.",
+        podEn: "I think it's because as we become adults, we get so entrenched in our current life that it just eats up all our memories of any past life.",
+        podKo: "어른이 되면서 현재의 삶에 너무 깊숙이 파묻히다 보니 전생의 기억을 다 잡아먹어 버리기 때문이라고 생각해요."
+      },
+      {
+        id: 32,
+        cat: "slang",
+        time: "30:32",
+        sec: 1832,
+        phrase: "light up a room",
+        meaning: "방 안 분위기를 환하게 밝히다 (밝고 긍정적인 에너지를 주다)",
+        nuance: "원래는 카리스마 있고 해맑은 사람을 칭찬하는 말이지만, 타블로가 음산한 귀신 얘기를 하는 PD에게 반어법으로 썼습니다.",
+        podEn: "Rosemary, you're like a sunflower. You just light up a room.",
+        podKo: "로즈마리, 넌 해바라기 같아. 그냥 방 안을 환하게 밝힌다니까."
+      },
+      {
+        id: 33,
+        cat: "story",
+        time: "32:00",
+        sec: 1920,
+        phrase: "I'mma keep it short",
+        meaning: "짧게 말할게, 본론만 간단히 얘기할게",
+        nuance: "I'm going to의 구어 축약형인 I'mma를 써서 이야기를 속도감 있게 시작할 때 씁니다.",
+        podEn: "I'mma keep it short. My cat Stinky has been super clingy recently, like way more than usual.",
+        podKo: "짧게 말할게요. 제 고양이 스팅키가 최근에 엄청 달라붙어요, 평소보다 훨씬 더요."
+      },
+      {
+        id: 34,
+        cat: "slang",
+        time: "34:06",
+        sec: 2046,
+        phrase: "butt in",
+        meaning: "(대화나 일에) 불쑥 끼어들다, 참견하다",
+        nuance: "cut in보다 조금 더 무례하거나 뜬금없이 남의 대화에 치고 들어가는 느낌의 구동사입니다.",
+        podEn: "I'm just gonna be listening and then I'm gonna butt in and I'm gonna be like, 'To keep it short, my cat Stinky...'",
+        podKo: "그냥 듣고 있다가 불쑥 끼어들어서 이렇게 말할 거예요. '짧게 말할게요, 제 고양이 스팅키가...'"
+      }
+    ];
+
+    function toggleLearned(id) {
+      if (learnedSet.has(id)) {
+        learnedSet.delete(id);
+      } else {
+        learnedSet.add(id);
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...learnedSet]));
+      renderList();
+    }
+
+    function setCat(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderList();
+    }
+
+    function toggleHideMeaning() {
+      hideMeaning = !hideMeaning;
+      renderList();
+    }
+
+    function updateProgress() {
+      const total = EXPRESSIONS.length;
+      const done = learnedSet.size;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById("progressFill").style.width = pct + "%";
+      document.getElementById("progressLabel").textContent = `학습 완료: ${done} / ${total} (${pct}%)`;
+    }
+
+    const CAT_NAMES = {
+      emotion: "감정·직감",
+      opinion: "의견·회의감",
+      story: "스토리텔링",
+      slang: "원어민 구어·유머"
+    };
+
+    function renderList() {
+      updateProgress();
+      const q = document.getElementById("searchBox").value.trim().toLowerCase();
+      const container = document.getElementById("exprList");
+      container.innerHTML = "";
+
+      const filtered = EXPRESSIONS.filter(item => {
+        const matchCat = activeCat === "all" || item.cat === activeCat;
+        const matchQ =
+          !q ||
+          item.phrase.toLowerCase().includes(q) ||
+          item.meaning.toLowerCase().includes(q) ||
+          item.nuance.toLowerCase().includes(q) ||
+          item.podEn.toLowerCase().includes(q) ||
+          item.podKo.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      filtered.forEach(item => {
+        const isDone = learnedSet.has(item.id);
+        const card = document.createElement("article");
+        card.className = "expr-card" + (isDone ? " learned" : "");
+
+        const meaningHtml = hideMeaning
+          ? `<span style="color:#64748b; font-style:italic;">[뜻 숨김 - 상단 버튼으로 다시 표시]</span>`
+          : item.meaning;
+
+        card.innerHTML = `
+          <div class="expr-header">
+            <div class="expr-title-area">
+              <div class="expr-tags">
+                <span class="num-badge">#${String(item.id).padStart(2, "0")}</span>
+                <span class="cat-tag">${CAT_NAMES[item.cat]}</span>
+                <a class="ts-tag" href="https://www.youtube.com/watch?v=zL4qET4i4QI&t=${item.sec}s" target="_blank" rel="noopener">⏱ ${item.time}</a>
+              </div>
+              <div class="expr-phrase">${item.phrase}</div>
+              <div class="expr-meaning">${meaningHtml}</div>
+            </div>
+            <button class="check-btn" onclick="toggleLearned(${item.id})">
+              ${isDone ? "✓ 암기 완료" : "○ 체크하기"}
+            </button>
+          </div>
+          <p class="nuance">${item.nuance}</p>
+          <div class="example-box">
+            <span class="ex-label">Podcast Context</span>
+            <div class="ex-en">"${item.podEn}"</div>
+            ${hideMeaning ? "" : `<div class="ex-ko">${item.podKo}</div>`}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    renderList();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zach Sang Show × EPIK HIGH 실전 영어 표현 36선</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #263349;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --accent-soft: rgba(99, 102, 241, 0.16);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.16);
+      --amber: #f59e0b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 1.75rem 1rem 4.5rem;
+    }
+
+    .container { max-width: 1040px; margin: 0 auto; }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.4rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #a5b4fc;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.3rem;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+    }
+
+    .subtitle { color: var(--text-muted); font-size: 0.92rem; }
+
+    .progress-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.7rem 1rem;
+      border-radius: 0.65rem;
+      min-width: 210px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .progress-bar {
+      height: 7px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      transition: width 0.25s ease;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.1rem;
+      align-items: center;
+    }
+
+    button, .btn {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.5rem 0.85rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s ease;
+    }
+
+    button:hover, .btn:hover { background: var(--surface-hover); border-color: #475569; }
+    button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-export { background: var(--green-soft); border-color: rgba(16, 185, 129, 0.4); color: #6ee7b7; }
+    .btn-export:hover { background: rgba(16, 185, 129, 0.25); }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .cat-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+    .search-input {
+      padding: 0.5rem 0.85rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      min-width: 230px;
+    }
+
+    .search-input:focus { outline: none; border-color: var(--accent); }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+      gap: 1.1rem;
+    }
+
+    @media (max-width: 540px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: border-color 0.15s ease;
+    }
+
+    .card.learned {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.05), var(--surface));
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tags { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+
+    .num {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #a5b4fc;
+      background: var(--accent-soft);
+      padding: 0.18rem 0.5rem;
+      border-radius: 0.35rem;
+    }
+
+    .cat-badge {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      padding: 0.16rem 0.5rem;
+      border-radius: 0.35rem;
+    }
+
+    .speaker-badge {
+      font-size: 0.74rem;
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.14);
+      padding: 0.16rem 0.5rem;
+      border-radius: 0.35rem;
+    }
+
+    .check-btn {
+      font-size: 0.78rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .card.learned .check-btn {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: #6ee7b7;
+    }
+
+    .expr-title {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.01em;
+    }
+
+    .meaning-box {
+      background: rgba(15, 23, 42, 0.55);
+      border-left: 3px solid var(--accent);
+      padding: 0.6rem 0.85rem;
+      border-radius: 0 0.45rem 0.45rem 0;
+    }
+
+    .meaning { font-weight: 700; color: #e2e8f0; font-size: 0.96rem; }
+    .nuance { font-size: 0.84rem; color: var(--text-muted); margin-top: 0.2rem; }
+
+    .hide-meaning .meaning-box,
+    .hide-meaning .ko-trans {
+      filter: blur(6px);
+      user-select: none;
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+
+    .hide-meaning .meaning-box:hover,
+    .hide-meaning .ko-trans:hover {
+      filter: blur(0);
+    }
+
+    .quote-box {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 0.55rem;
+      padding: 0.75rem 0.9rem;
+    }
+
+    .en-quote {
+      font-size: 0.94rem;
+      color: #f1f5f9;
+      margin-bottom: 0.35rem;
+    }
+
+    .en-quote mark {
+      background: rgba(99, 102, 241, 0.32);
+      color: #c7d2fe;
+      padding: 0.05rem 0.28rem;
+      border-radius: 0.25rem;
+      font-weight: 700;
+    }
+
+    .quiz-mode .en-quote mark {
+      background: #334155;
+      color: transparent;
+      border-bottom: 2px dashed #818cf8;
+      cursor: pointer;
+    }
+
+    .quiz-mode .en-quote mark:hover,
+    .quiz-mode .en-quote mark.revealed {
+      background: rgba(99, 102, 241, 0.32);
+      color: #c7d2fe;
+    }
+
+    .ko-trans { font-size: 0.84rem; color: var(--text-muted); }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .card-actions a, .card-actions button {
+      font-size: 0.78rem;
+      padding: 0.38rem 0.68rem;
+    }
+
+    .memo-input {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid var(--border);
+      border-radius: 0.45rem;
+      padding: 0.45rem 0.7rem;
+      color: var(--text);
+      font-size: 0.82rem;
+      font-family: inherit;
+    }
+
+    .memo-input:focus { outline: none; border-color: var(--accent); }
+
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: #10b981;
+      color: #06281e;
+      font-weight: 700;
+      padding: 0.65rem 1.1rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="eyebrow">Zach Sang Show × EPIK HIGH (2026-11-23)</div>
+        <h1>에픽하이 미국 라디오 인터뷰 실전 영어 표현 36선</h1>
+        <p class="subtitle">100% 영어 인터뷰 속 세련된 구어체·스토리텔링·비즈니스·유머 표현 노트</p>
+      </div>
+      <div class="progress-box">
+        <div class="progress-label">
+          <span>학습 진도</span>
+          <strong id="progressText">0 / 36 (0%)</strong>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <button id="speedBtn" onclick="toggleSpeed()">🔊 발음 속도: 1.0x</button>
+      <button id="hideMeaningBtn" onclick="toggleHideMeaning()">🙈 뜻/해석 가리기</button>
+      <button id="quizBtn" onclick="toggleQuiz()">🧩 원문 빈칸 퀴즈</button>
+      <button id="unlearnedBtn" onclick="toggleUnlearned()">📌 미암기만 보기</button>
+      <button class="btn-export" onclick="copyMarkdown()">📋 클립보드 복사 (.md)</button>
+      <button class="btn-export" onclick="downloadMarkdown()">💾 Obsidian (.md) 내보내기</button>
+    </div>
+
+    <div class="filters">
+      <div class="cat-tabs">
+        <button class="active" data-cat="all" onclick="setCategory('all', this)">전체 (36)</button>
+        <button data-cat="대화·인터뷰" onclick="setCategory('대화·인터뷰', this)">대화·인터뷰 (9)</button>
+        <button data-cat="성장·커리어" onclick="setCategory('성장·커리어', this)">성장·커리어 (9)</button>
+        <button data-cat="구어체·슬랭" onclick="setCategory('구어체·슬랭', this)">구어체·슬랭 (9)</button>
+        <button data-cat="관계·감정 묘사" onclick="setCategory('관계·감정 묘사', this)">관계·감정 묘사 (9)</button>
+      </div>
+      <input type="text" class="search-input" id="searchInput" placeholder="표현, 뜻, 예문 검색..." oninput="render()" />
+    </div>
+
+    <div class="cards" id="cardsContainer"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const VIDEO_ID = "AYiCI-1nYIs";
+    const STORAGE_KEY = "zach_sang_epik_36_state_v1";
+
+    const EXPRESSIONS = [
+      {
+        id: 1,
+        cat: "대화·인터뷰",
+        speaker: "Tablo",
+        expr: "mutual",
+        meaning: "상호 간의, 서로 마찬가지인",
+        nuance: "상대방이 '팬이에요'라고 할 때 '저도 마찬가지입니다(Feeling is mutual)'라는 뜻으로 간결하게 받아치는 세련된 표현입니다.",
+        quote: "Honored to be here. Huge fans. — No, <mark>mutual</mark>.",
+        ko: "이 자리에 오게 되어 영광입니다. 정말 팬이에요. — 아뇨, 저도 마찬가지입니다.",
+        time: "00:00:11",
+        sec: 11
+      },
+      {
+        id: 2,
+        cat: "구어체·슬랭",
+        speaker: "Tablo",
+        expr: "account for (inflation)",
+        meaning: "(물가 상승·변수 등을) 감안하다, 반영하다",
+        nuance: "원래 경제 용어지만 타블로가 'K-팝 나이로 치면 인플레이션을 반영해서 44세는 400세쯤 된다'며 재치 있게 활용했습니다.",
+        quote: "We have to like <mark>account for inflation</mark>, so like for K-pop age, 44 is about 400.",
+        ko: "인플레이션을 감안해야 하니까요, K-팝 나이로 치면 44살은 한 400살쯤 됩니다.",
+        time: "00:02:20",
+        sec: 140
+      },
+      {
+        id: 3,
+        cat: "성장·커리어",
+        speaker: "Tablo",
+        expr: "get circulated",
+        meaning: "(소문·데모·문서 등이) 퍼지다, 유포되다",
+        nuance: "의도하지 않았는데 작업물이나 정보가 주변에 돌기 시작할 때 수동태로 자연스럽게 씁니다.",
+        quote: "Somehow my demo <mark>got circulated</mark> around Korea and I started getting these calls and emails.",
+        ko: "어쩌다 보니 제 데모 테이프가 한국에 퍼지면서 전화와 이메일을 받기 시작했어요.",
+        time: "00:03:55",
+        sec: 235
+      },
+      {
+        id: 4,
+        cat: "구어체·슬랭",
+        speaker: "Tablo",
+        expr: "quote unquote",
+        meaning: "이른바, 소위 말하는 (따옴표 표시)",
+        nuance: "말할 때 손가락으로 따옴표 제스처(air quotes)를 취하며 격식을 차리거나 반어적인 뉘앙스를 줄 때 자주 씁니다.",
+        quote: "We got signed to this one company and then we <mark>quote unquote</mark> debuted for real.",
+        ko: "한 회사와 계약을 맺고 나서야 이른바 '정식' 데뷔라는 걸 하게 됐죠.",
+        time: "00:07:03",
+        sec: 423
+      },
+      {
+        id: 5,
+        cat: "성장·커리어",
+        speaker: "Tablo",
+        expr: "measly amount",
+        meaning: "쥐꼬리만한 액수, 보잘것없는 양",
+        nuance: "기대에 못 미치게 적고 초라한 금액을 묘사할 때 쓰는 생생한 형용사입니다.",
+        quote: "The guy had to borrow money from some shady place to pay us the <mark>measly amount</mark> to sign us.",
+        ko: "사장님이 그 쥐꼬리만한 계약금을 주려고 어딘가 수상한 데서 돈을 빌려야 할 정도였어요.",
+        time: "00:07:42",
+        sec: 462
+      },
+      {
+        id: 6,
+        cat: "대화·인터뷰",
+        speaker: "Zach Sang",
+        expr: "shed light on",
+        meaning: "~에 빛을 비추다, ~을 새롭게 조명하다/밝히다",
+        nuance: "사회적 문제나 숨겨진 이야기를 수면 위로 드러내어 이해를 돕는다는 뜻의 고급 인터뷰 표현입니다.",
+        quote: "You cover topics that are vital, take a look at society and <mark>shed light on</mark> things that we all experience.",
+        ko: "여러분은 중요한 주제를 다루고 사회를 들여다보며 우리 모두가 겪는 일들을 조명해 줍니다.",
+        time: "00:08:58",
+        sec: 538
+      },
+      {
+        id: 7,
+        cat: "성장·커리어",
+        speaker: "Tablo",
+        expr: "get away with",
+        meaning: "(잘못·파격적인 행동을 하고도) 처벌·비난을 면하다, 무사히 넘어가다",
+        nuance: "예전에는 금지되던 표현을 요즘 아티스트들은 문제없이 소화한다는 맥락으로 쓰였습니다.",
+        quote: "It was more stringent back in the day. Nowadays, K-pop can <mark>get away with</mark> a lot.",
+        ko: "예전에는 심의가 훨씬 엄격했어요. 요즘 K-팝은 웬만한 건 다 허용되는 편이죠.",
+        time: "00:10:14",
+        sec: 614
+      },
+      {
+        id: 8,
+        cat: "구어체·슬랭",
+        speaker: "Tablo",
+        expr: "fly over one's head",
+        meaning: "(농담·비유가 너무 어렵거나 빨라서) 이해하지 못하다, 머리를 스쳐 지나가다",
+        nuance: "상대방이 말의 숨은 뜻이나 비유를 알아듣지 못했을 때 쓰는 아주 유용한 관용구입니다.",
+        quote: "The metaphor was too fast. It <mark>flew over their heads</mark> too fast, so it got banned.",
+        ko: "비유가 너무 빨랐던 거죠. 심의위원들 머리를 너무 빨리 스쳐 지나가서(이해를 못 해서) 금지곡이 됐어요.",
+        time: "00:10:59",
+        sec: 659
+      },
+      {
+        id: 9,
+        cat: "성장·커리어",
+        speaker: "Tablo",
+        expr: "push the envelope",
+        meaning: "한계를 넓히다, 기존의 틀을 깨고 새로운 시도를 하다",
+        nuance: "남들이 하지 않던 파격적인 시도로 표현의 자유와 영역을 확장했다는 의미로 쓰였습니다.",
+        quote: "Because we kept doing it, I think it kind of <mark>pushed the envelope</mark> for other people to write more personal lyrics.",
+        ko: "우리가 계속 그렇게 부딪힌 덕분에 다른 사람들도 더 개인적인 가사를 쓸 수 있도록 한계를 넓혔다고 생각해요.",
+        time: "00:11:20",
+        sec: 680
+      },
+      {
+        id: 10,
+        cat: "관계·감정 묘사",
+        speaker: "Zach Sang",
+        expr: "on a different wavelength",
+        meaning: "사고방식·결이 다른, 남다른 주파수로 소통하는",
+        nuance: "'on the same wavelength(마음이 잘 통하는)'의 변형으로, 기존과 다른 차원의 공감대를 형성했다는 뜻입니다.",
+        quote: "It connected to so many people <mark>on a different wavelength</mark> than what people were used to.",
+        ko: "사람들이 기존에 익숙했던 것과는 전혀 다른 결로 수많은 사람들과 연결되었습니다.",
+        time: "00:12:00",
+        sec: 720
+      },
+      {
+        id: 11,
+        cat: "관계·감정 묘사",
+        speaker: "Tablo",
+        expr: "keep (someone) away from the spotlight",
+        meaning: "(~를) 대중의 관심·스포트라이트로부터 멀리 두다",
+        nuance: "자녀의 사생활을 보호하기 위해 언론 노출을 자제해 왔다는 맥락에서 쓰였습니다.",
+        quote: "We've kept her very private because that's what she wanted as well, and we <mark>kept her away from the spotlight</mark>.",
+        ko: "아이도 원했던 일이라 사생활을 철저히 지켜주었고, 스포트라이트에서 멀리 떨어져 있게 했습니다.",
+        time: "00:14:53",
+        sec: 893
+      },
+      {
+        id: 12,
+        cat: "관계·감정 묘사",
+        speaker: "Tablo",
+        expr: "honor one's wishes",
+        meaning: "(~의) 뜻·바람을 존중하여 따르다",
+        nuance: "부모님이나 상대방의 기대와 바람을 성실히 지켜드렸다는 격식 있고 따뜻한 표현입니다.",
+        quote: "So I <mark>honored their wishes</mark> at the time and then I went and I did the next closest thing, which was English lit.",
+        ko: "그래서 당시에는 부모님의 뜻을 따랐고, 그다음으로 영화와 가장 가까운 영문학을 전공했습니다.",
+        time: "00:17:00",
+        sec: 1020
+      },
+      {
+        id: 13,
+        cat: "대화·인터뷰",
+        speaker: "Zach Sang",
+        expr: "It's meant to be",
+        meaning: "운명이다, 원래 그렇게 되게 되어 있다",
+        nuance: "돌고 돌아 결국 제자리를 찾았을 때 '다 인연이고 운명이지'라며 맞장구칠 때 씁니다.",
+        quote: "The universe brought the music to them and then them to me. — I think <mark>it's meant to be</mark>.",
+        ko: "우주가 그들에게 음악을, 그리고 그들을 제게 데려다주었죠. — 그게 바로 운명인 것 같아요.",
+        time: "00:17:30",
+        sec: 1050
+      },
+      {
+        id: 14,
+        cat: "대화·인터뷰",
+        speaker: "Zach Sang",
+        expr: "unpack (this)",
+        meaning: "(복잡한 이야기·감정을) 하나씩 풀어서 이야기해 보다, 파헤치다",
+        nuance: "최근 미국 팟캐스트와 인터뷰에서 '이 주제를 좀 더 깊이 들여다보자(Let's unpack this)'라는 뜻으로 정말 많이 쓰입니다.",
+        quote: "My members don't like anyone mentioning my podcast. — Why? Let's <mark>unpack</mark> this.",
+        ko: "우리 멤버들은 누가 제 팟캐스트 언급하는 걸 싫어해요. — 왜죠? 이 얘기를 좀 파헤쳐 봅시다.",
+        time: "00:17:59",
+        sec: 1079
+      },
+      {
+        id: 15,
+        cat: "대화·인터뷰",
+        speaker: "Tablo",
+        expr: "Don't take this the wrong way",
+        meaning: "오해하지 말고 들어, 나쁜 뜻으로 하는 말은 아닌데",
+        nuance: "다소 민감하거나 솔직한 속내를 꺼내기 전에 상대의 오해를 방지하는 필수 쿠션 표현입니다.",
+        quote: "<mark>Don't take this the wrong way</mark>, but I believe that Mithra supports me, while Tukutz wants my podcast to fail.",
+        ko: "오해하지 말고 들어, 미쓰라는 날 응원해 주는데 투컷은 내 팟캐스트가 망하길 바라는 것 같아.",
+        time: "00:18:07",
+        sec: 1087
+      },
+      {
+        id: 16,
+        cat: "구어체·슬랭",
+        speaker: "Tablo",
+        expr: "Am I totally off?",
+        meaning: "내가 완전히 틀렸어? 내 추측이 빗나갔어?",
+        nuance: "상대방에게 내 짐작이 맞는지 가볍게 되물을 때 'Am I off?' 또는 'Am I totally off?'라고 합니다.",
+        quote: "I think Tukutz wants my podcast to fail. Am I... <mark>am I totally off</mark>?",
+        ko: "투컷은 내 팟캐스트가 망하길 바라는 것 같아. 내가... 내가 완전히 헛다리 짚은 거야?",
+        time: "00:18:07",
+        sec: 1087
+      },
+      {
+        id: 17,
+        cat: "성장·커리어",
+        speaker: "Tablo",
+        expr: "take off",
+        meaning: "(사업·인기·채널이) 급성장하다, 대박이 나다",
+        nuance: "비행기가 이륙하듯 프로젝트나 팟캐스트가 본격적으로 궤도에 올라 인기몰이를 할 때 씁니다.",
+        quote: "I think he feels threatened that if my podcast <mark>takes off</mark> further, I may not do the YouTube show with him.",
+        ko: "제 팟캐스트가 더 잘나가게 되면 자기랑 유튜브 쇼를 안 할까 봐 위협을 느끼는 것 같아요.",
+        time: "00:19:50",
+        sec: 1190
+      },
+      {
+        id: 18,
+        cat: "성장·커리어",
+        speaker: "Tablo",
+        expr: "keep it up",
+        meaning: "(하던 일을) 꾸준히 계속하다, 페이스를 유지하다",
+        nuance: "매주 유튜브 콘텐츠를 거르지 않고 꾸준히 이어가는 것이 쉽지 않다는 맥락에서 쓰였습니다.",
+        quote: "Tukutz was like, 'I'm not confident we can <mark>keep it up</mark> every week.' And now we've done 100 episodes straight.",
+        ko: "투컷이 '매주 꾸준히 할 수 있을지 자신 없어'라고 했는데, 지금 100회를 내리 해냈잖아요.",
+        time: "00:22:01",
+        sec: 1321
+      },
+      {
+        id: 19,
+        cat: "성장·커리어",
+        speaker: "Tablo",
+        expr: "breakout hit",
+        meaning: "대중적 인지도를 폭발시킨 출세작, 대히트곡",
+        nuance: "무명이나 언더그라운드에서 벗어나 대중적인 스타덤에 오르게 해준 결정적 히트곡을 뜻합니다.",
+        quote: "And I made 'Fly,' which was our first huge <mark>breakout hit</mark>, and he was the happiest.",
+        ko: "그리고 우리의 첫 초대형 히트곡인 'Fly'를 만들었더니, 투컷이 제일 좋아하더라고요.",
+        time: "00:23:12",
+        sec: 1392
+      },
+      {
+        id: 20,
+        cat: "성장·커리어",
+        speaker: "Tablo",
+        expr: "have a resurgence",
+        meaning: "부활하다, 역주행하다, 다시 인기를 얻다",
+        nuance: "예전 노래나 트렌드가 시간이 흐른 뒤 다시 차트에 오르며 재조명받을 때 쓰는 정확한 단어입니다.",
+        quote: "'Love Love Love' and 'Fan' hit really big, which is weird because recently those two songs <mark>had a resurgence</mark>.",
+        ko: "'Love Love Love'와 'Fan'이 엄청난 히트를 쳤는데, 신기하게도 최근에 그 두 곡이 다시 역주행을 했어요.",
+        time: "00:23:39",
+        sec: 1419
+      },
+      {
+        id: 21,
+        cat: "구어체·슬랭",
+        speaker: "Tablo",
+        expr: "chances are (that)",
+        meaning: "아마 ~일 가능성이 높다",
+        nuance: "경험상 높은 확률로 일어날 일을 예측할 때 문장 앞에 'Chances are...'를 붙이면 아주 자연스럽습니다.",
+        quote: "So if he doesn't approve of something, <mark>chances are</mark> it will make you rich.",
+        ko: "그러니까 투컷이 뭔가를 반대한다면, 십중팔구 그건 당신을 부자로 만들어 줄 일입니다.",
+        time: "00:24:10",
+        sec: 1450
+      },
+      {
+        id: 22,
+        cat: "구어체·슬랭",
+        speaker: "Tablo",
+        expr: "good riddance",
+        meaning: "속이 다 시원하네, 잘 가라 (골칫거리를 털어냈을 때)",
+        nuance: "귀찮거나 부담스럽던 직책·물건·상황에서 벗어났을 때 홀가분함을 표현하는 관용구입니다.",
+        quote: "For our team it was always meaningless to be leader, so I'm actually happy to get rid of it and like, <mark>good riddance</mark>.",
+        ko: "우리 팀에서 리더는 늘 의미가 없었기 때문에 오히려 내려놓게 되어 기쁘고, 속이 다 시원해요.",
+        time: "00:29:29",
+        sec: 1769
+      },
+      {
+        id: 23,
+        cat: "구어체·슬랭",
+        speaker: "Tablo",
+        expr: "get in drag",
+        meaning: "여장(이성 복장)을 하다",
+        nuance: "뮤직비디오 패러디 촬영에서 투컷이 다양한 캐릭터를 소화하기 위해 여장까지 했다는 일화에서 쓰였습니다.",
+        quote: "He <mark>got in drag</mark>. He looked good. Yeah, it looked good. He did.",
+        ko: "투컷이 여장까지 했어요. 꽤 잘 어울렸어요. 진짜 잘 어울렸죠.",
+        time: "00:37:05",
+        sec: 2225
+      },
+      {
+        id: 24,
+        cat: "대화·인터뷰",
+        speaker: "Tablo",
+        expr: "throw around ideas",
+        meaning: "아이디어를 자유롭게 주고받다, 브레인스토밍하다",
+        nuance: "감독이나 동료와 격식 없이 여러 아이디어를 던져보며 기획할 때 쓰는 실무 회화 표현입니다.",
+        quote: "When we planned that, it was me and the director like you know <mark>throwing around ideas</mark>.",
+        ko: "그 뮤직비디오를 기획할 때 저랑 감독님이 서로 아이디어를 자유롭게 주고받으면서 짰어요.",
+        time: "00:38:08",
+        sec: 2288
+      },
+      {
+        id: 25,
+        cat: "대화·인터뷰",
+        speaker: "Tablo",
+        expr: "dead serious",
+        meaning: "완전 진지한, 농담 하나 없이 심각한",
+        nuance: "장난처럼 보이는 제안을 진지한 표정으로 밀어붙일 때 'dead'를 붙여 강조합니다.",
+        quote: "We were having this <mark>dead serious</mark> meeting with the merch team at YG and we showed them what we wanted.",
+        ko: "YG 굿즈 팀과 완전 진지하게 회의를 하면서 우리가 원하는 응원봉 시안을 보여줬죠.",
+        time: "00:40:34",
+        sec: 2434
+      },
+      {
+        id: 26,
+        cat: "성장·커리어",
+        speaker: "Tablo",
+        expr: "run out",
+        meaning: "(계약·기간·재고가) 만료되다, 다 떨어지다",
+        nuance: "계약 기간이 끝났다는 뜻으로 'contract ran out' 또는 'contract expired'라고 표현합니다.",
+        quote: "As soon as our contract <mark>ran out</mark> and we decided to go indie again, the first thing we did was make it.",
+        ko: "계약이 만료되고 다시 독립하기로 결정하자마자 우리가 제일 먼저 한 일이 그 응원봉을 만든 거였어요.",
+        time: "00:41:08",
+        sec: 2468
+      },
+      {
+        id: 27,
+        cat: "관계·감정 묘사",
+        speaker: "Tablo",
+        expr: "be drawn to",
+        meaning: "(매력·분위기에) 끌리다, 마음이 가다",
+        nuance: "이유는 정확히 몰라도 자연스럽게 호감을 느끼고 끌릴 때 'be attracted to'보다 부드럽게 쓰입니다.",
+        quote: "I think they <mark>were drawn to</mark> us I think because we were fun and sort of very freewheeling.",
+        ko: "우리가 유쾌하고 자유분방해서 후배들이 우리에게 끌렸던 것 같아요.",
+        time: "00:43:22",
+        sec: 2602
+      },
+      {
+        id: 28,
+        cat: "관계·감정 묘사",
+        speaker: "Tablo",
+        expr: "change for the better / worse",
+        meaning: "더 좋은(나쁜) 방향으로 변하다",
+        nuance: "시대의 변화를 평가할 때 대조하여 쓰면 문장이 매우 깔끔해지는 핵심 연어(collocation)입니다.",
+        quote: "Some things in K-pop have <mark>changed for the worse</mark>, but being able to be yourself, I think that's <mark>changed for the better</mark>.",
+        ko: "K-팝에서 나쁘게 변한 부분도 있지만, 자기 자신다울 수 있게 된 점은 더 좋은 방향으로 변했다고 생각해요.",
+        time: "00:46:12",
+        sec: 2772
+      },
+      {
+        id: 29,
+        cat: "대화·인터뷰",
+        speaker: "Zach Sang",
+        expr: "resonate",
+        meaning: "(공감을 불러일으키며) 울림을 주다, 통하다",
+        nuance: "콘텐츠나 메시지가 대중의 마음에 깊이 와닿아 반응을 얻을 때 쓰이는 필수 동사입니다.",
+        quote: "Because they are so creative and so free, which is so refreshing to see—and I think it's why it's <mark>resonating</mark>.",
+        ko: "너무 창의적이고 자유로워서 보기에 신선하고, 바로 그 점 때문에 대중에게 울림을 주는 것 같아요.",
+        time: "00:47:14",
+        sec: 2834
+      },
+      {
+        id: 30,
+        cat: "구어체·슬랭",
+        speaker: "Tablo",
+        expr: "It occurred to me (that)",
+        meaning: "문득 ~라는 생각이 떠올랐다, 불현듯 깨달았다",
+        nuance: "잊고 있던 사실이나 새로운 깨달음이 머릿속에 갑자기 스칠 때 'I suddenly realized'보다 세련된 표현입니다.",
+        quote: "And then <mark>it occurred to me</mark> after the show that we had a dress code.",
+        ko: "그러고 나서 공연이 끝난 뒤에야 우리 공연에 드레스 코드가 있었다는 게 문득 떠올랐어요.",
+        time: "00:49:12",
+        sec: 2952
+      },
+      {
+        id: 31,
+        cat: "대화·인터뷰",
+        speaker: "Tablo",
+        expr: "on one's behalf",
+        meaning: "(~을) 대신하여, (~의) 입장을 대변하여",
+        nuance: "누군가를 대신해 증언하거나 변호해 줄 때 쓰는 격식 있고 정확한 전치사구입니다.",
+        quote: "All these professors did interviews <mark>on my behalf</mark> and spoke <mark>on my behalf</mark>.",
+        ko: "교수님들께서 저를 대신해 인터뷰에 응해 주시고 제 입장을 대변해 주셨습니다.",
+        time: "00:52:31",
+        sec: 3151
+      },
+      {
+        id: 32,
+        cat: "관계·감정 묘사",
+        speaker: "Tablo",
+        expr: "humbling",
+        meaning: "마음이 숙연해지는, 겸손하게 만드는 (벅차고 감사한)",
+        nuance: "과분한 사랑이나 성취 앞에서 우쭐해지기보다 오히려 겸손해지고 감사함을 느낄 때 씁니다.",
+        quote: "So this is our 3.0. It's very cool, and it's very <mark>humbling</mark> as well.",
+        ko: "이게 바로 우리의 3.0 시대입니다. 정말 멋지고, 동시에 마음이 참 겸손해지는 경험이에요.",
+        time: "00:58:20",
+        sec: 3500
+      },
+      {
+        id: 33,
+        cat: "대화·인터뷰",
+        speaker: "Zach Sang",
+        expr: "stay relevant",
+        meaning: "(시대가 변해도) 여전히 영향력·존재감을 유지하다",
+        nuance: "오랜 연차에도 뒤처지지 않고 젊은 세대와 계속 소통하며 현역으로 사랑받는다는 뜻입니다.",
+        quote: "You <mark>stayed relevant</mark> in the most beautiful way.",
+        ko: "여러분은 가장 아름다운 방식으로 여전히 시대의 흐름 속에서 존재감을 지켜냈습니다.",
+        time: "00:59:10",
+        sec: 3550
+      },
+      {
+        id: 34,
+        cat: "관계·감정 묘사",
+        speaker: "Zach Sang",
+        expr: "put on an act",
+        meaning: "가면을 쓰다, 꾸며낸 연기를 하다",
+        nuance: "무대 위에서 실제 성격과 다른 진지하거나 카리스마 있는 척 연기할 때 쓰는 표현입니다.",
+        quote: "I get it, you're <mark>putting on an act</mark>, like you're channeling this dramatic diva side of yourself.",
+        ko: "무슨 말인지 알아요, 무대 위에서는 극적인 디바 같은 면모를 끌어내며 일종의 연기를 하는 거잖아요.",
+        time: "01:03:05",
+        sec: 3785
+      },
+      {
+        id: 35,
+        cat: "관계·감정 묘사",
+        speaker: "Tablo",
+        expr: "crack up",
+        meaning: "웃음이 빵 터지다, 배꼽을 잡고 웃다",
+        nuance: "진지한 척하다가 서로 눈이 마주쳐서 웃음을 참지 못하고 터뜨릴 때 쓰는 일상 구어체입니다.",
+        quote: "We often <mark>crack up</mark> on stage during the show if somebody does something cool.",
+        ko: "공연 중에 멤버 중 누군가 멋진 척 포즈를 잡으면 무대 위에서 자주 웃음이 빵 터져요.",
+        time: "01:04:04",
+        sec: 3844
+      },
+      {
+        id: 36,
+        cat: "구어체·슬랭",
+        speaker: "Tablo",
+        expr: "be the hookup (for)",
+        meaning: "(맛집·티켓·정보 등을 연결해 주는) 인맥 통로, 해결사",
+        nuance: "'hook someone up(연결해 주다)'에서 나온 명사형으로, 좋은 식당이나 혜택을 소개해 주는 사람을 뜻합니다.",
+        quote: "He's <mark>the hookup</mark> for all of Korea right now. Every idol group in Korea calls him to get <mark>the hookup</mark> to the restaurant.",
+        ko: "미쓰라는 지금 한국 전역의 맛집 연결 통로예요. 한국의 모든 아이돌 그룹이 식당 예약을 부탁하려고 얘한테 전화한다니까요.",
+        time: "01:05:40",
+        sec: 3940
+      }
+    ];
+
+    let state = loadState();
+    let currentCat = "all";
+    let isSlow = false;
+    let hideMeaning = false;
+    let quizMode = false;
+    let onlyUnlearned = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { learned: {}, memos: {} };
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateProgress();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function updateProgress() {
+      const total = EXPRESSIONS.length;
+      const done = Object.values(state.learned).filter(Boolean).length;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById("progressText").textContent = `${done} / ${total} (${pct}%)`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    function toggleLearned(id) {
+      state.learned[id] = !state.learned[id];
+      saveState();
+      render();
+    }
+
+    function updateMemo(id, val) {
+      state.memos[id] = val;
+      saveState();
+    }
+
+    function setCategory(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll(".cat-tabs button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      render();
+    }
+
+    function toggleSpeed() {
+      isSlow = !isSlow;
+      document.getElementById("speedBtn").textContent = `🔊 발음 속도: ${isSlow ? "0.8x" : "1.0x"}`;
+    }
+
+    function toggleHideMeaning() {
+      hideMeaning = !hideMeaning;
+      document.getElementById("hideMeaningBtn").classList.toggle("active", hideMeaning);
+      document.body.classList.toggle("hide-meaning", hideMeaning);
+    }
+
+    function toggleQuiz() {
+      quizMode = !quizMode;
+      document.getElementById("quizBtn").classList.toggle("active", quizMode);
+      document.body.classList.toggle("quiz-mode", quizMode);
+    }
+
+    function toggleUnlearned() {
+      onlyUnlearned = !onlyUnlearned;
+      document.getElementById("unlearnedBtn").classList.toggle("active", onlyUnlearned);
+      render();
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast("이 브라우저는 음성 재생을 지원하지 않습니다.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const clean = text.replace(/<[^>]+>/g, "");
+      const utter = new SpeechSynthesisUtterance(clean);
+      utter.lang = "en-US";
+      utter.rate = isSlow ? 0.8 : 1.0;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function render() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const container = document.getElementById("cardsContainer");
+      container.innerHTML = "";
+
+      const list = EXPRESSIONS.filter(item => {
+        if (currentCat !== "all" && item.cat !== currentCat) return false;
+        if (onlyUnlearned && state.learned[item.id]) return false;
+        if (!q) return true;
+        return (
+          item.expr.toLowerCase().includes(q) ||
+          item.meaning.toLowerCase().includes(q) ||
+          item.quote.toLowerCase().includes(q) ||
+          item.ko.toLowerCase().includes(q)
+        );
+      });
+
+      list.forEach(item => {
+        const isLearned = !!state.learned[item.id];
+        const memoVal = state.memos[item.id] || "";
+        const ytUrl = `https://www.youtube.com/watch?v=${VIDEO_ID}&t=${item.sec}s`;
+
+        const card = document.createElement("div");
+        card.className = `card ${isLearned ? "learned" : ""}`;
+        card.innerHTML = `
+          <div class="card-header">
+            <div class="tags">
+              <span class="num">#${String(item.id).padStart(2, "0")}</span>
+              <span class="cat-badge">${item.cat}</span>
+              <span class="speaker-badge">🎙️ ${item.speaker}</span>
+            </div>
+            <button class="check-btn" onclick="toggleLearned(${item.id})">
+              ${isLearned ? "✅ 암기 완료" : "⬜ 학습 체크"}
+            </button>
+          </div>
+          <div class="expr-title">${item.expr}</div>
+          <div class="meaning-box">
+            <div class="meaning">${item.meaning}</div>
+            <div class="nuance">${item.nuance}</div>
+          </div>
+          <div class="quote-box">
+            <div class="en-quote" onclick="if(event.target.tagName==='MARK') event.target.classList.toggle('revealed')">“${item.quote}”</div>
+            <div class="ko-trans">${item.ko}</div>
+          </div>
+          <div class="card-actions">
+            <a class="btn" href="${ytUrl}" target="_blank" rel="noopener">▶ ${item.time}</a>
+            <button onclick='speakText(${JSON.stringify(item.expr + ". " + item.quote)})'>🔊 전체 듣기</button>
+            <button onclick='speakText(${JSON.stringify(item.quote)})'>🗣️ 예문만 듣기</button>
+          </div>
+          <input
+            type="text"
+            class="memo-input"
+            placeholder="나만의 예문이나 메모를 입력하세요..."
+            value="${memoVal.replace(/"/g, "&quot;")}"
+            oninput="updateMemo(${item.id}, this.value)"
+          />
+        `;
+        container.appendChild(card);
+      });
+
+      updateProgress();
+    }
+
+    function buildMarkdown() {
+      const lines = [
+        "# Zach Sang Show × EPIK HIGH 실전 영어 표현 36선",
+        "- **영상 제목:** Epik High on K-Pop, EPIKASE, BTS, CORTIS, “Fly,” Success, Scandal, and Their Unfiltered Humor",
+        "- **업로드 날짜:** 2026-11-23",
+        `- **유튜브 링크:** https://youtu.be/${VIDEO_ID}`,
+        "",
+        "---",
+        ""
+      ];
+
+      EXPRESSIONS.forEach(item => {
+        const checked = state.learned[item.id] ? "x" : " ";
+        const cleanQuote = item.quote.replace(/<[^>]+>/g, "");
+        const memo = state.memos[item.id];
+        lines.push(`- [${checked}] **${item.id}. ${item.expr}** (${item.meaning}) — [${item.time}](https://www.youtube.com/watch?v=${VIDEO_ID}&t=${item.sec}s)`);
+        lines.push(`  - 🎙️ **${item.speaker}** | *${item.cat}*`);
+        lines.push(`  - 💬 "${cleanQuote}"`);
+        lines.push(`  - 🇰🇷 ${item.ko}`);
+        lines.push(`  - 💡 ${item.nuance}`);
+        if (memo) lines.push(`  - 📝 메모: ${memo}`);
+        lines.push("");
+      });
+
+      return lines.join("\n");
+    }
+
+    function copyMarkdown() {
+      navigator.clipboard.writeText(buildMarkdown()).then(() => {
+        showToast("마크다운(.md)이 클립보드에 복사되었습니다!");
+      });
+    }
+
+    function downloadMarkdown() {
+      const blob = new Blob([buildMarkdown()], { type: "text/markdown;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "zach_sang_epik_36.md";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("zach_sang_epik_36.md 파일이 저장되었습니다.");
+    }
+
+    render();
+  </script>
+</body>
+</html>
